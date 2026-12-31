@@ -1,6 +1,5 @@
-# 直连补充列表
+# 直连补充列表（个人自定义）
+# 修改后将通过 raw.githubusercontent.com/joxing/rule/refs/heads/main/rules/direct.list 同步
 
-# 域名后缀匹配
+# 域名后缀匹配（按需新增）
 DOMAIN-SUFFIX,baidu.com
-
-
