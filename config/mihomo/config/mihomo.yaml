@@ -11,16 +11,16 @@ rule-anchor:
   S3: &S3 {type: select, proxies: [美国故转, 香港故转, 日本故转, 台湾故转, 狮城故转, 香港手动, 日本手动, 台湾手动, 狮城手动, 美国手动, 香港自动, 日本自动, 台湾自动, 狮城自动, 美国自动, 全部自动, 全部手动, 直连]}
   S5: &S5 {type: url-test, proxies: [直连, DIRECT], interval: 3600, lazy: true, url: "http://connect.rom.miui.com/generate_204"}
   # 节点筛选
-  HK: &HK "(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$"
-  JP: &JP "(?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$"
-  TW: &TW "(?=.*(台|TW|(?i)Taiwan))^((?!(港|韩|新|美)).)*$"
-  SG: &SG "(?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(港|台|日|韩|ZJ)).)*$"
-  US: &US "(?=.*(美|US|(?i)States|America))^((?!(港|台|日|韩|新)).)*$"
+  HK: &HK "(?i)(?=.*(🇭🇰|港|HK|HKG|Hong\\s*Kong|HongKong))^((?!(台|日|韩|新加坡|狮城|美)).)*$"
+  JP: &JP "(?i)(?=.*(🇯🇵|日|JP|JPN|Japan|Tokyo|Osaka|Saitama|东京|大阪|埼玉))^((?!(港|台|韩|新加坡|狮城|美)).)*$"
+  TW: &TW "(?i)(?=.*(🇹🇼|台|TW|TWN|Taiwan|Taipei|新北|高雄|台中|Hinet))^((?!(港|日|韩|新加坡|狮城|美)).)*$"
+  SG: &SG "(?i)(?=.*(🇸🇬|新加坡|狮城|坡|SG|SGP|Singapore))^((?!(港|台|日|韩|美)).)*$"
+  US: &US "(?i)(?=.*(🇺🇸|美|(?<![a-z])US(?![a-z])|USA|United\\s*States|America|Los\\s*Angeles|San\\s*Jose|Seattle|Silicon|New\\s*York|Chicago|Dallas|Phoenix|Portland|Las\\s*Vegas|洛杉矶|圣何塞|西雅图|硅谷|纽约|芝加哥|达拉斯|凤凰城|波特兰|拉斯维加斯))^((?!(港|台|日|韩|新加坡|狮城|AUS|RUS)).)*$"
   Exclude: &Exclude "^((?!(官网|剩余|流量|套餐|订阅|到期时间|直连|GB|Expire Date|Traffic|ExpireDate)).)*$"
   # 策略组
-  SD: &SD {type: select, include-all: true}
-  FB: &FB {type: fallback, include-all: true, interval: 300, lazy: true, url: 'https://www.gstatic.com/generate_204'}
-  URL: &URL {type: url-test, include-all: true, tolerance: 50, interval: 300, lazy: true, url: 'https://www.gstatic.com/generate_204'}
+  SD: &SD {type: select, include-all: true, exclude-filter: "官网|剩余|流量|套餐|订阅|到期时间|直连|Expire|Traffic"}
+  FB: &FB {type: fallback, include-all: true, interval: 300, lazy: true, exclude-filter: "官网|剩余|流量|套餐|订阅|到期时间|直连|Expire|Traffic", url: 'https://www.gstatic.com/generate_204'}
+  URL: &URL {type: url-test, include-all: true, tolerance: 50, interval: 300, lazy: true, exclude-filter: "官网|剩余|流量|套餐|订阅|到期时间|直连|Expire|Traffic", url: 'https://www.gstatic.com/generate_204'}
   # ICON
   Failover: &Failover "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/failover.png"
   Auto: &Auto "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/auto.png"

@@ -109,7 +109,7 @@ sing-box 1.13+ 官方内核不支持类似 Clash 的 `proxy-providers`，推荐�
      （Linux 换成 `linux.json`，iOS 换成 `iphone.json`，momo 换成 `momo.json`）
 3. 点击 **添加操作 → 脚本操作 → 远程脚本**，填入以下链接：
    ```text
-   https://gh-proxy.com/https://raw.githubusercontent.com/xream/scripts/main/surge/modules/sub-store-scripts/sing-box/template.js#type=组合订阅&name=singbox&outbound=🕳ℹ️手动选择|自动选择🏷ℹ️^(?!.*(?:官网|剩余|流量|套餐|免费|订阅|到期时间|直连|[0-9]GB|Expire Date|Traffic|ExpireDate)).*🕳ℹ️香港手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建)).*(🇭🇰|HK|hk|香港|港|HongKong)🕳ℹ️日本手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建)).*(🇯🇵|JP|jp|日本|日|Japan)🕳ℹ️狮城手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建)).*(新加坡|坡|狮城|SG|Singapore)🕳ℹ️美国手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建|AUS|RUS)).*(🇺🇸|US|美国|美|United States)
+   https://gh-proxy.com/https://raw.githubusercontent.com/xream/scripts/main/surge/modules/sub-store-scripts/sing-box/template.js#type=组合订阅&name=singbox&outbound=🕳ℹ️手动选择|自动选择🏷ℹ️^(?!.*(?:官网|剩余|流量|套餐|免费|订阅|到期时间|直连|[0-9]+GB|Expire|Traffic)).*🕳ℹ️香港手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建|官网|剩余|流量|套餐|免费|订阅|到期|Expire|Traffic)).*(🇭🇰|HK|hk|HKG|香港|港|Hong\s*Kong|HongKong|hongkong)🕳ℹ️台湾手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建|官网|剩余|流量|套餐|免费|订阅|到期|Expire|Traffic)).*(🇹🇼|TW|tw|TWN|台湾|台|Taiwan|taiwan|Taipei|台北|新北|高雄|台中|Hinet)🕳ℹ️日本手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建|官网|剩余|流量|套餐|免费|订阅|到期|Expire|Traffic)).*(🇯🇵|JP|jp|JPN|日本|日|Japan|japan|Tokyo|tokyo|Osaka|osaka|东京|大阪|埼玉)🕳ℹ️狮城手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建|官网|剩余|流量|套餐|免费|订阅|到期|Expire|Traffic)).*(🇸🇬|新加坡|坡|狮城|SG|sg|SGP|Singapore|singapore)🕳ℹ️美国手动🏷ℹ️^(?!.*(?:ZJ|zijian|自建|官网|剩余|流量|套餐|免费|订阅|到期|Expire|Traffic|AUS|aus|RUS|rus)).*(🇺🇸|US|us|USA|usa|美国|美|United\s*States|America|Los\s*Angeles|San\s*Jose|Seattle|Silicon|New\s*York|洛杉矶|圣何塞|西雅图|硅谷|纽约)
    ```
 4. **必须检查并修改的参数**：
    - `type=组合订阅`：
@@ -119,7 +119,7 @@ sing-box 1.13+ 官方内核不支持类似 Clash 的 `proxy-providers`，推荐�
    - `outbound=...`：控制节点按正则填入哪些策略组，格式为：
      - `🕳ℹ️<策略组名1|策略组名2>🏷ℹ️<正则表达式>`
      - 如果想把自建节点（如含 `ZJ` / `自建`）也纳入地区分组，去掉正则中的 `(?!.*(?:ZJ|zijian|自建))` 即可。
-     - 与 `1.14X` 模板对应的策略组名：`手动选择`、`自动选择`、`香港手动`、`日本手动`、`狮城手动`、`美国手动`。
+     - 与 `1.14X` 模板对应的策略组名：`手动选择`、`自动选择`、`香港手动`、`台湾手动`、`日本手动`、`狮城手动`、`美国手动`。
    - 若 Sub-Store 后端提示有新协议（如部分 VLESS/Hysteria2 参数）需要兼容，可在脚本参数末尾追加 `&includeUnsupportedProxy=true`。
 5. 点击 **保存**，然后点击该文件右侧的 **复制/预览** 按钮，即可获得完整的 sing-box 配置下载链接，直接导入客户端（如 sing-box、SFI、SFW、GUI.for.SingBox 等）使用。
 
